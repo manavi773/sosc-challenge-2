@@ -16,7 +16,37 @@ Given a GitHub repository URL (or `owner/repo`) or a local folder path, the scri
 
 ## How to Run It
 
-1. **Clone the repository:**
+### From a cloned repository
+
+1. Clone the repository:
    ```bash
-   git clone [https://github.com/manavi773/sosc-challenge-2.git](https://github.com/manavi773/sosc-challenge-2.git)
+   git clone https://github.com/manavi773/sosc-challenge-2.git
    cd sosc-challenge-2
+   ```
+
+2. Run the checker on the local folder:
+   ```bash
+   python checker.py .
+   ```
+
+### From a GitHub URL or owner/repo shorthand
+
+```bash
+python checker.py owner/repo
+# or
+python checker.py https://github.com/owner/repo
+```
+
+### Output example
+
+```
+Checking: manavi773/sosc-challenge-2
+[OK]      README.md found
+  [OK]     Mentions setup/run/test commands
+[OK]      CONTRIBUTING.md found
+[OK]      PR template found (.github/PULL_REQUEST_TEMPLATE.md)
+[OK]      Issue templates found (.github/ISSUE_TEMPLATE/)
+Verdict: Ready
+  + 4 check(s) passed, - 0 warning(s), x 0 error(s)
+  This repo looks beginner-friendly!
+```
