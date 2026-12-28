@@ -156,13 +156,14 @@ def check_repo(repo_slug: str) -> None:
                 print(f"[OK]      {label} found ({path})")
                 ok += 1
         except urllib.error.HTTPError as e:
-            tag = "[WARN]" if e.code == 404 else f"[ERR {e.code}]"
-            print(f"{tag:9} {label} not found at {path}")
-            # Heuristic: 404 → warn (matches [WARN] tag), other errors → err (matches [ERR] tag)
+            # Heuristic: 404 = completely missing (err), other HTTP errors = warn
             if e.code == 404:
-                warn += 1
-            else:
+                tag = "[MISS]"
                 err += 1
+            else:
+                tag = f"[ERR {e.code}]"
+                warn += 1
+            print(f"{tag:9} {label} not found at {path}")
 
     # --- Verdict ---
     if err == 0 and warn <= 1:
